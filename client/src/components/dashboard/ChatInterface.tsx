@@ -1,0 +1,278 @@
+import { useState, useRef, useEffect } from "react";
+import { useLoan } from "@/context/LoanContext";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Send, Upload, CheckCircle2, Clock, FileText, Download } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { AgentCard } from "./AgentCard";
+import { Card } from "@/components/ui/card";
+import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
+import { SanctionLetterPreview } from "./SanctionLetterPreview";
+
+export function ChatInterface() {
+  const { messages, addMessage, activeAgent, setActiveAgent, user } = useLoan();
+  const [inputValue, setInputValue] = useState("");
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [messages]);
+
+  const handleSendMessage = () => {
+    if (!inputValue.trim()) return;
+
+    addMessage({
+      sender: "user",
+      text: inputValue,
+    });
+
+    setInputValue("");
+    
+    // Simulation logic would go here, but for now we'll mock responses based on input
+    processUserMessage(inputValue);
+  };
+
+  const processUserMessage = async (text: string) => {
+    // Mock Agent Orchestration
+    setActiveAgent("master");
+    
+    setTimeout(() => {
+      if (text.toLowerCase().includes("eligibility") || text.toLowerCase().includes("loan")) {
+        addMessage({
+          sender: "bot",
+          text: "I can certainly help with that. To get started, I'll need to verify your current employment and income details. Shall we proceed with the verification?",
+          agent: "master",
+          type: "options",
+          options: ["Yes, proceed", "Not right now"]
+        });
+      } else if (text.toLowerCase().includes("yes") || text.toLowerCase().includes("proceed")) {
+         setActiveAgent("kyc");
+         addMessage({
+           sender: "bot",
+           text: "Activating KYC & Verification Agent...",
+           agent: "master",
+         });
+         
+         setTimeout(() => {
+           addMessage({
+             sender: "bot",
+             text: "I've fetched your documents from the central registry. Please confirm this PAN card details match.",
+             agent: "kyc",
+             type: "verification",
+             data: { docType: "PAN Card", number: "ABCDE1234F", status: "Verified" }
+           });
+           
+           setTimeout(() => {
+              setActiveAgent("credit");
+              addMessage({
+                sender: "bot",
+                text: "KYC Verified. Now handing over to Credit Scoring Agent to assess your eligibility.",
+                agent: "master"
+              });
+              
+              setTimeout(() => {
+                 addMessage({
+                    sender: "bot",
+                    text: "Based on your credit history and income, you are eligible for a loan up to ₹5,00,000 at 10.5% p.a.",
+                    agent: "credit",
+                    type: "offer",
+                    data: { amount: 500000, rate: 10.5, tenure: 36, emi: 16250 }
+                 });
+                 setActiveAgent("master");
+              }, 3000);
+           }, 2000);
+         }, 1500);
+      } else if (text.toLowerCase().includes("accept")) {
+         setActiveAgent("compliance");
+         addMessage({
+            sender: "bot",
+            text: "Great! I'm running final compliance checks on your application...",
+            agent: "compliance"
+         });
+         
+         setTimeout(() => {
+            setActiveAgent("sanction");
+            addMessage({
+               sender: "bot",
+               text: "Compliance cleared. Generating your sanction letter now.",
+               agent: "master"
+            });
+            
+            setTimeout(() => {
+               addMessage({
+                  sender: "bot",
+                  text: "Congratulations! Your loan has been sanctioned. Here is your sanction letter.",
+                  agent: "sanction",
+                  type: "sanction",
+                  data: { id: "SAN-2024-987" }
+               });
+               setActiveAgent("master");
+            }, 2500);
+         }, 2000);
+      } else {
+        addMessage({
+          sender: "bot",
+          text: "I didn't quite catch that. Could you please select one of the options?",
+          agent: "master",
+          type: "options",
+          options: ["Check Eligibility", "My Applications"]
+        });
+      }
+    }, 1000);
+  };
+  
+  const handleOptionClick = (option: string) => {
+    addMessage({ sender: "user", text: option });
+    processUserMessage(option);
+  };
+
+  return (
+    <div className="flex flex-col h-[calc(100vh-8rem)] gap-4">
+      {/* Agents Visualization Header */}
+      <div className="grid grid-cols-5 gap-2 md:gap-4 mb-2">
+        {(["master", "kyc", "credit", "compliance", "sanction"] as const).map((agent) => (
+          <AgentCard 
+            key={agent} 
+            type={agent} 
+            isActive={activeAgent === agent}
+            status={activeAgent === agent ? "working" : "idle"} 
+          />
+        ))}
+      </div>
+
+      {/* Chat Area */}
+      <Card className="flex-1 overflow-hidden flex flex-col shadow-xl border-slate-200 dark:border-slate-800 bg-white/50 backdrop-blur-sm">
+        <ScrollArea className="flex-1 p-4">
+          <div className="space-y-4 max-w-3xl mx-auto">
+            {messages.map((msg) => (
+              <motion.div
+                key={msg.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className={cn(
+                  "flex w-full gap-3",
+                  msg.sender === "user" ? "justify-end" : "justify-start"
+                )}
+              >
+                {msg.sender === "bot" && (
+                   <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-xs font-bold border border-primary/20 flex-shrink-0">
+                     AI
+                   </div>
+                )}
+                
+                <div className="flex flex-col gap-2 max-w-[80%]">
+                  <div
+                    className={cn(
+                      "p-3 rounded-2xl text-sm shadow-sm",
+                      msg.sender === "user"
+                        ? "bg-primary text-primary-foreground rounded-tr-none"
+                        : "bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-tl-none"
+                    )}
+                  >
+                    {msg.text}
+                  </div>
+
+                  {msg.type === "options" && msg.options && (
+                    <div className="flex flex-wrap gap-2 mt-1">
+                      {msg.options.map((opt) => (
+                        <Button 
+                          key={opt} 
+                          variant="outline" 
+                          size="sm" 
+                          className="bg-white hover:bg-slate-50 border-accent/30 text-accent-foreground hover:text-accent font-medium transition-colors"
+                          onClick={() => handleOptionClick(opt)}
+                        >
+                          {opt}
+                        </Button>
+                      ))}
+                    </div>
+                  )}
+                  
+                  {msg.type === "verification" && msg.data && (
+                    <div className="bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-900 rounded-xl p-3 flex items-center gap-3">
+                       <CheckCircle2 className="h-5 w-5 text-green-600" />
+                       <div className="text-xs">
+                         <div className="font-semibold text-green-900 dark:text-green-100">{msg.data.docType} Verified</div>
+                         <div className="text-green-700 dark:text-green-300">ID: {msg.data.number}</div>
+                       </div>
+                    </div>
+                  )}
+
+                  {msg.type === "offer" && msg.data && (
+                    <Card className="p-4 border-accent/20 bg-accent/5">
+                      <h4 className="font-heading font-semibold text-lg text-primary mb-2">Loan Offer</h4>
+                      <div className="grid grid-cols-2 gap-4 text-sm mb-4">
+                        <div>
+                          <p className="text-muted-foreground">Amount</p>
+                          <p className="font-bold text-lg">₹{msg.data.amount.toLocaleString()}</p>
+                        </div>
+                        <div>
+                          <p className="text-muted-foreground">Interest Rate</p>
+                          <p className="font-bold text-lg text-green-600">{msg.data.rate}%</p>
+                        </div>
+                        <div>
+                          <p className="text-muted-foreground">Tenure</p>
+                          <p className="font-bold">{msg.data.tenure} Months</p>
+                        </div>
+                        <div>
+                          <p className="text-muted-foreground">EMI</p>
+                          <p className="font-bold">₹{msg.data.emi.toLocaleString()}</p>
+                        </div>
+                      </div>
+                      <div className="flex gap-2">
+                         <Button className="flex-1 bg-accent text-white hover:bg-accent/90" onClick={() => handleOptionClick("Accept Offer")}>Accept</Button>
+                         <Button variant="outline" className="flex-1" onClick={() => handleOptionClick("Customize")}>Customize</Button>
+                      </div>
+                    </Card>
+                  )}
+
+                  {msg.type === "sanction" && msg.data && (
+                     <Card className="p-4 border-indigo-200 bg-indigo-50 dark:bg-indigo-900/20">
+                       <div className="flex items-center gap-3 mb-3">
+                         <FileText className="h-8 w-8 text-indigo-600" />
+                         <div>
+                           <h4 className="font-bold text-indigo-900 dark:text-indigo-100">Sanction Letter Generated</h4>
+                           <p className="text-xs text-indigo-600 dark:text-indigo-300">Ref: {msg.data.id}</p>
+                         </div>
+                       </div>
+                       <SanctionLetterPreview 
+                         customerName={user?.name || "Customer"} 
+                         amount={500000} 
+                         id={msg.data.id}
+                         date={new Date().toLocaleDateString()}
+                       />
+                     </Card>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+            <div ref={scrollRef} />
+          </div>
+        </ScrollArea>
+        
+        <div className="p-4 border-t bg-white dark:bg-slate-900">
+          <div className="max-w-3xl mx-auto flex gap-2">
+             <Button variant="outline" size="icon" className="shrink-0">
+               <Upload className="h-4 w-4" />
+             </Button>
+             <Input 
+                value={inputValue} 
+                onChange={(e) => setInputValue(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
+                placeholder="Type your message..." 
+                className="flex-1 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 focus-visible:ring-accent"
+             />
+             <Button onClick={handleSendMessage} className="bg-primary text-primary-foreground hover:bg-primary/90 shrink-0">
+               <Send className="h-4 w-4" />
+             </Button>
+          </div>
+        </div>
+      </Card>
+    </div>
+  );
+}

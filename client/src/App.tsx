@@ -1,16 +1,43 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { LoanProvider, useLoan } from "@/context/LoanContext";
 import NotFound from "@/pages/not-found";
+import AuthPage from "@/pages/auth";
+import Dashboard from "@/pages/dashboard";
+import ApplicationsPage from "@/pages/applications";
+import ProfilePage from "@/pages/profile";
+import { useEffect } from "react";
+
+function PrivateRoute({ component: Component }: { component: React.ComponentType }) {
+  const { user } = useLoan();
+  const [, setLocation] = useLocation();
+
+  useEffect(() => {
+    if (!user) {
+      setLocation("/auth");
+    }
+  }, [user, setLocation]);
+
+  if (!user) return null;
+  return <Component />;
+}
 
 function Router() {
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/auth" component={AuthPage} />
+      <Route path="/">
+        <PrivateRoute component={Dashboard} />
+      </Route>
+      <Route path="/applications">
+        <PrivateRoute component={ApplicationsPage} />
+      </Route>
+      <Route path="/profile">
+        <PrivateRoute component={ProfilePage} />
+      </Route>
       <Route component={NotFound} />
     </Switch>
   );
@@ -20,8 +47,10 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Router />
+        <LoanProvider>
+          <Toaster />
+          <Router />
+        </LoanProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );
