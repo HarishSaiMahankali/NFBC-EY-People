@@ -1,0 +1,73 @@
+Design a web-based Agentic AI system for an NBFC that uses a Master Agent and multiple Worker Agents to act as a digital sales assistant for personal loans end-to-end.​
+
+Authentication and customer context
+Users log in with email ID and password; if they do not have an account, they register with fields: name, mobile number, email ID, password, pincode, and address, and their profile is tagged as an existing NBFC customer.​
+
+After login, the system loads customer context (past loans, income range, risk profile) so conversations and offers can be personalized for personal loan sales.​
+
+Master Agent and Worker Agents
+A Master Agent orchestrates the complete personal loan journey: it manages dialogue with the customer and calls specialized Worker Agents as needed.​
+
+Worker Agents:
+
+KYC & Verification Agent: validates identity and KYC using uploaded documents or integrated APIs (PAN/Aadhaar/ID checks) and flags mismatches or risk signals.​
+
+Credit Scoring & Underwriting Agent: uses AI-based credit scoring models to assess creditworthiness, compute eligibility, recommended loan amount, tenure, and interest rate, and produce a risk decision.​
+
+Compliance & Policy Agent: checks that the proposed loan terms comply with NBFC product policies, limits, and regulatory rules.​
+
+Sanction Letter Generation Agent: generates a personalized sanction/approval letter (PDF/Word) with sanctioned amount, interest rate, tenure, EMI, and terms & conditions once the loan is approved.​
+
+Chatbot as digital sales assistant
+On the main screen, instead of a generic loan dashboard, the user primarily interacts with a chatbot interface that greets them by name and asks about their personal loan needs (amount, purpose, urgency). The chatbot should be persuasive, explain product benefits, and recommend suitable personal loan offers based on their profile and credit evaluation.​
+
+The chatbot offers options such as:
+
+“Check my personal loan eligibility”
+
+“Apply for a new personal loan”
+
+“View status of my ongoing personal loan application”
+
+“Understand my approved offer & sanction letter”
+
+Personal loan journey flow
+1) Customer interaction & data capture:
+
+Chatbot asks about loan amount, purpose (education, medical, travel, etc.), preferred tenure, and income/employment details, collecting all information needed for underwriting.​
+
+2) Verification (KYC & identity):
+
+Master Agent invokes the KYC & Verification Agent to validate documents/IDs and confirm customer identity automatically, displaying verification status in the chat.​
+
+3) Credit evaluation & underwriting:
+
+Master Agent calls the Credit Scoring & Underwriting Agent, which evaluates creditworthiness using AI models and responds with eligibility (approved/conditionally approved/rejected), recommended amount, tenure, and pricing.​
+
+4) Offer presentation & decision:
+
+Chatbot explains the approved personal loan offer (amount, interest rate, EMI, tenure, charges) in simple language and allows the customer to accept, modify tenure within limits, or decline.​
+
+5) Approval & sanction letter generation:
+
+Once the customer accepts the offer, the Master Agent calls the Compliance & Policy Agent for final checks, and if clear, triggers the Sanction Letter Generation Agent to create a sanction letter that the customer can view and download.​
+
+Minimal account/loan views (supporting role)
+As supporting screens (not the main focus), the user can view:
+
+“My Personal Loan Applications”: list of in-progress/approved personal loan applications with statuses.​
+
+For each application, show key details (requested amount, approved amount, tenure, current stage: KYC, underwriting, approved, sanction generated).
+
+Techathon demo expectations
+The live/recorded demo should clearly show:
+
+Chatbot conversation with an existing customer initiating a personal loan request.
+
+Automatic KYC verification by the Verification Agent.
+
+AI-based credit evaluation and eligibility result from the Underwriting Agent.
+
+Master Agent orchestrating calls between agents and updating the chatbot conversation.
+
+Final approval decision and automated sanction letter generation and display/download.
