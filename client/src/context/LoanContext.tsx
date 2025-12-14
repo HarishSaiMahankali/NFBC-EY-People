@@ -15,7 +15,7 @@ type Message = {
   text: string;
   agent?: "master" | "kyc" | "credit" | "compliance" | "sanction";
   timestamp: Date;
-  type?: "text" | "options" | "verification" | "offer" | "sanction";
+  type?: "text" | "options" | "verification" | "offer" | "sanction" | "customization";
   options?: string[];
   data?: any;
 };

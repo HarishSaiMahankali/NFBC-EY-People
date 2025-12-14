@@ -9,7 +9,7 @@ import { AgentCard } from "./AgentCard";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
-import { SanctionLetterPreview } from "./SanctionLetterPreview";
+import { CustomizeLoan } from "./CustomizeLoan";
 
 export function ChatInterface() {
   const { messages, addMessage, activeAgent, setActiveAgent, user } = useLoan();
@@ -87,6 +87,14 @@ export function ChatInterface() {
               }, 3000);
            }, 2000);
          }, 1500);
+      } else if (text.toLowerCase().includes("customize")) {
+        addMessage({
+          sender: "bot",
+          text: "Sure, you can customize the loan amount and tenure below.",
+          agent: "credit",
+          type: "customization",
+          data: { amount: 500000, rate: 10.5, tenure: 36 }
+        });
       } else if (text.toLowerCase().includes("accept")) {
          setActiveAgent("compliance");
          addMessage({
@@ -226,9 +234,33 @@ export function ChatInterface() {
                       </div>
                       <div className="flex gap-2">
                          <Button className="flex-1 bg-accent text-white hover:bg-accent/90" onClick={() => handleOptionClick("Accept Offer")}>Accept</Button>
-                         <Button variant="outline" className="flex-1" onClick={() => handleOptionClick("Customize")}>Customize</Button>
+                         <Button variant="outline" className="flex-1" onClick={() => handleOptionClick("Customize Loan")}>Customize</Button>
                       </div>
                     </Card>
+                  )}
+
+                  {msg.type === "customization" && msg.data && (
+                    <CustomizeLoan
+                      initialAmount={msg.data.amount}
+                      initialTenure={msg.data.tenure}
+                      interestRate={msg.data.rate}
+                      onConfirm={(amount, tenure, emi) => {
+                        addMessage({
+                          sender: "user",
+                          text: `I'd like to proceed with ₹${amount.toLocaleString()} for ${tenure} months.`
+                        });
+                        
+                        setTimeout(() => {
+                          addMessage({
+                            sender: "bot",
+                            text: "I've updated your loan offer based on your preferences.",
+                            agent: "credit",
+                            type: "offer",
+                            data: { amount, rate: msg.data.rate, tenure, emi }
+                          });
+                        }, 1000);
+                      }}
+                    />
                   )}
 
                   {msg.type === "sanction" && msg.data && (
