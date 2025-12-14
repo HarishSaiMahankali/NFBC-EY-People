@@ -9,6 +9,9 @@ import AuthPage from "@/pages/auth";
 import Dashboard from "@/pages/dashboard";
 import ApplicationsPage from "@/pages/applications";
 import ProfilePage from "@/pages/profile";
+import DatabasePage from "@/pages/database";
+import PaymentsPage from "@/pages/payments";
+import MessagesPage from "@/pages/messages";
 import { useEffect } from "react";
 
 function PrivateRoute({ component: Component }: { component: React.ComponentType }) {
@@ -34,6 +37,15 @@ function Router() {
       </Route>
       <Route path="/applications">
         <PrivateRoute component={ApplicationsPage} />
+      </Route>
+      <Route path="/payments">
+        <PrivateRoute component={PaymentsPage} />
+      </Route>
+      <Route path="/messages">
+        <PrivateRoute component={MessagesPage} />
+      </Route>
+      <Route path="/database">
+        <PrivateRoute component={DatabasePage} />
       </Route>
       <Route path="/profile">
         <PrivateRoute component={ProfilePage} />

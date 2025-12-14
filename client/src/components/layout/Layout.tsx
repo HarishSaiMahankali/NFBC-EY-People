@@ -9,7 +9,9 @@ import {
   Menu, 
   X,
   CreditCard,
-  User
+  User,
+  Database,
+  MessageSquare
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -24,6 +26,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const navItems = [
     { label: "Dashboard", icon: LayoutDashboard, href: "/" },
     { label: "My Applications", icon: FileText, href: "/applications" },
+    { label: "Payments", icon: CreditCard, href: "/payments" },
+    { label: "Messages", icon: MessageSquare, href: "/messages" },
+    { label: "Admin Database", icon: Database, href: "/database" },
     { label: "Profile", icon: User, href: "/profile" },
     { label: "Settings", icon: Settings, href: "/settings" },
   ];
