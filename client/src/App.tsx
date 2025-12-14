@@ -12,19 +12,24 @@ import ProfilePage from "@/pages/profile";
 import DatabasePage from "@/pages/database";
 import PaymentsPage from "@/pages/payments";
 import MessagesPage from "@/pages/messages";
+import AdminAuthPage from "@/pages/admin-auth";
 import { useEffect } from "react";
 
-function PrivateRoute({ component: Component }: { component: React.ComponentType }) {
+function PrivateRoute({ component: Component, adminOnly = false }: { component: React.ComponentType, adminOnly?: boolean }) {
   const { user } = useLoan();
   const [, setLocation] = useLocation();
 
   useEffect(() => {
     if (!user) {
-      setLocation("/auth");
+      setLocation(adminOnly ? "/admin-login" : "/auth");
+    } else if (adminOnly && !user.isAdmin) {
+      setLocation("/"); // Redirect non-admins to dashboard
     }
-  }, [user, setLocation]);
+  }, [user, setLocation, adminOnly]);
 
   if (!user) return null;
+  if (adminOnly && !user.isAdmin) return null;
+  
   return <Component />;
 }
 
@@ -32,6 +37,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/auth" component={AuthPage} />
+      <Route path="/admin-login" component={AdminAuthPage} />
       <Route path="/">
         <PrivateRoute component={Dashboard} />
       </Route>
@@ -45,7 +51,7 @@ function Router() {
         <PrivateRoute component={MessagesPage} />
       </Route>
       <Route path="/database">
-        <PrivateRoute component={DatabasePage} />
+        <PrivateRoute component={DatabasePage} adminOnly={true} />
       </Route>
       <Route path="/profile">
         <PrivateRoute component={ProfilePage} />

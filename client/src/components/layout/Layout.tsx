@@ -28,10 +28,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { label: "My Applications", icon: FileText, href: "/applications" },
     { label: "Payments", icon: CreditCard, href: "/payments" },
     { label: "Messages", icon: MessageSquare, href: "/messages" },
-    { label: "Admin Database", icon: Database, href: "/database" },
     { label: "Profile", icon: User, href: "/profile" },
     { label: "Settings", icon: Settings, href: "/settings" },
   ];
+  
+  // Only show Admin Database if user is admin
+  if (user?.isAdmin) {
+    navItems.splice(4, 0, { label: "Admin Database", icon: Database, href: "/database" });
+  }
 
   const Sidebar = () => (
     <div className="flex h-full flex-col bg-slate-900 text-white border-r border-slate-800">

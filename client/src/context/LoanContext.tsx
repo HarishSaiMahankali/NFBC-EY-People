@@ -6,6 +6,7 @@ type User = {
   name: string;
   email: string;
   isExistingCustomer: boolean;
+  isAdmin?: boolean;
 };
 
 type Message = {
@@ -30,7 +31,7 @@ type LoanApplication = {
 
 type LoanContextType = {
   user: User | null;
-  login: (email: string) => void;
+  login: (email: string, isAdmin?: boolean) => void;
   logout: () => void;
   messages: Message[];
   addMessage: (msg: Omit<Message, "id" | "timestamp">) => void;
@@ -58,13 +59,14 @@ export function LoanProvider({ children }: { children: React.ReactNode }) {
   ]);
   const { toast } = useToast();
 
-  const login = (email: string) => {
+  const login = (email: string, isAdmin: boolean = false) => {
     // Mock login
     setUser({
       id: "1",
-      name: "Rahul Sharma",
+      name: isAdmin ? "Admin User" : "Rahul Sharma",
       email,
       isExistingCustomer: true,
+      isAdmin,
     });
     
     // Initial greeting
