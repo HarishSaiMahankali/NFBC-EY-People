@@ -8,6 +8,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Slider } from "@/components/ui/slider";
 import { CheckCircle2, CreditCard, Wallet, Building } from "lucide-react";
 
+import { toast } from "@/hooks/use-toast";
+
 export default function PaymentsPage() {
   const [amount, setAmount] = useState(15000);
   const [customAmount, setCustomAmount] = useState("");
@@ -15,6 +17,15 @@ export default function PaymentsPage() {
 
   const handlePayment = () => {
     setPaymentSuccess(true);
+    
+    // Simulate automated message
+    const payAmount = customAmount ? `₹${customAmount}` : "₹15,000";
+    toast({
+      title: "Payment Successful",
+      description: `Automated Email & SMS sent: Payment of ${payAmount} received. Remaining balance: ₹4,70,000. Next due date: 5th April.`,
+      duration: 5000,
+    });
+
     setTimeout(() => setPaymentSuccess(false), 3000);
   };
 

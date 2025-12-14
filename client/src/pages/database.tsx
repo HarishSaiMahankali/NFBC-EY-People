@@ -4,11 +4,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search, Filter, Download } from "lucide-react";
+import { Search, Filter, Download, CheckCircle, XCircle } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
+import { useState } from "react";
 
 export default function DatabasePage() {
   // Mock data for the database view
-  const loans = [
+  const [loans, setLoans] = useState([
     { id: "LN-2024-001", user: "Rahul Sharma", amount: 500000, tenure: 24, status: "approved", date: "2024-03-15" },
     { id: "LN-2024-002", user: "Priya Patel", amount: 1200000, tenure: 48, status: "underwriting", date: "2024-03-14" },
     { id: "LN-2024-003", user: "Amit Kumar", amount: 200000, tenure: 12, status: "rejected", date: "2024-03-12" },
@@ -16,7 +18,19 @@ export default function DatabasePage() {
     { id: "LN-2024-005", user: "Vikram Singh", amount: 3000000, tenure: 60, status: "approved", date: "2024-03-08" },
     { id: "LN-2024-006", user: "Anjali Desai", amount: 450000, tenure: 24, status: "approved", date: "2024-03-05" },
     { id: "LN-2024-007", user: "Mohammed Ali", amount: 800000, tenure: 36, status: "underwriting", date: "2024-03-01" },
-  ];
+  ]);
+
+  const handleApprove = (id: string, userName: string) => {
+    setLoans(loans.map(loan => 
+      loan.id === id ? { ...loan, status: "approved" } : loan
+    ));
+    
+    toast({
+      title: "Loan Approved",
+      description: `Automated Email & SMS sent to ${userName}: Your loan application ${id} has been approved successfully.`,
+      duration: 5000,
+    });
+  };
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -82,7 +96,20 @@ export default function DatabasePage() {
                       </Badge>
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button variant="ghost" size="sm">View</Button>
+                      {loan.status === "underwriting" || loan.status === "kyc_pending" ? (
+                        <div className="flex justify-end gap-2">
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
+                            className="text-green-600 hover:text-green-700 hover:bg-green-50"
+                            onClick={() => handleApprove(loan.id, loan.user)}
+                          >
+                            <CheckCircle className="h-4 w-4 mr-1" /> Approve
+                          </Button>
+                        </div>
+                      ) : (
+                        <Button variant="ghost" size="sm">View Details</Button>
+                      )}
                     </TableCell>
                   </TableRow>
                 ))}

@@ -47,9 +47,6 @@ function Router() {
       <Route path="/payments">
         <PrivateRoute component={PaymentsPage} />
       </Route>
-      <Route path="/messages">
-        <PrivateRoute component={MessagesPage} />
-      </Route>
       <Route path="/database">
         <PrivateRoute component={DatabasePage} adminOnly={true} />
       </Route>

@@ -27,7 +27,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { label: "Dashboard", icon: LayoutDashboard, href: "/" },
     { label: "My Applications", icon: FileText, href: "/applications" },
     { label: "Payments", icon: CreditCard, href: "/payments" },
-    { label: "Messages", icon: MessageSquare, href: "/messages" },
     { label: "Profile", icon: User, href: "/profile" },
     { label: "Settings", icon: Settings, href: "/settings" },
   ];
