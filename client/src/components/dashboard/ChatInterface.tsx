@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { CustomizeLoan } from "./CustomizeLoan";
+import { SanctionLetterPreview } from "./SanctionLetterPreview";
 
 export function ChatInterface() {
   const { messages, addMessage, activeAgent, setActiveAgent, user } = useLoan();
