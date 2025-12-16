@@ -1,0 +1,39 @@
+--- DEBUGGING DATA ---
+
+--- LOANS ---
+Found 3 loans.
+Loan [efb16a39-de6a-4f82-ae12-3ab006e46a44]
+  User: cb2a2dcc-753f-4efa-b84a-85a713df5a4e
+  Amount: 10000 (Type: number)
+  Status: "approved"
+  EMI: 464
+Loan [a61e87cb-a6fa-4627-83c0-1b4bed78c17b]
+  User: bbc955c6-bacb-4d79-a9ea-547094cf69a0
+  Amount: 255000 (Type: number)
+  Status: "approved"
+  EMI: 9701
+Loan [bc8ce3ca-56e2-4174-b5fc-7efe520ed54f]
+  User: cb2a2dcc-753f-4efa-b84a-85a713df5a4e
+  Amount: 330000 (Type: number)
+  Status: "approved"
+  EMI: 0
+
+--- PAYMENTS ---
+User [cb2a2dcc-753f-4efa-b84a-85a713df5a4e] has 10 payments.
+  - Amount: 464 Status: success
+  - Amount: 9000 Status: success
+  - Amount: 464 Status: success
+  - Amount: 15000 Status: success
+  - Amount: 15000 Status: success
+  - Amount: 15000 Status: success
+  - Amount: 1000 Status: success
+  - Amount: 260001 Status: success
+  - Amount: 28999 Status: success
+  - Amount: 40000 Status: success
+User [bbc955c6-bacb-4d79-a9ea-547094cf69a0] has 2 payments.
+  - Amount: 245299 Status: success
+  - Amount: 9701 Status: success
+
+--- UPLOADS ---
+Directory: C:\Users\DELL\Downloads\Agentic-NBFC (2)\Agentic-NBFC\server\uploads
+File Count: 0

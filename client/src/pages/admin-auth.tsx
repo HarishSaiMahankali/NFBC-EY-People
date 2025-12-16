@@ -18,10 +18,10 @@ export default function AdminAuthPage() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     // Hardcoded admin credentials for mockup
     if (username === "admin" && password === "admin123") {
-      login("admin@finagent.com", true);
+      login("admin@swiftsanction.com", undefined, true);
       setLocation("/database");
       toast({
         title: "Admin Access Granted",
@@ -41,12 +41,12 @@ export default function AdminAuthPage() {
       <div className="w-full max-w-md space-y-8">
         <div className="flex flex-col items-center text-center space-y-2">
           <div className="relative">
-            <img src={logo} alt="FinAgent Logo" className="h-16 w-16 rounded-xl shadow-lg opacity-80" />
+            <img src={logo} alt="SwiftSanction Logo" className="h-16 w-16 rounded-xl shadow-lg opacity-80" />
             <div className="absolute -bottom-2 -right-2 bg-red-500 text-white p-1 rounded-full">
               <Lock className="h-4 w-4" />
             </div>
           </div>
-          <h1 className="text-3xl font-bold font-heading text-white">FinAgent Admin</h1>
+          <h1 className="text-3xl font-bold font-heading text-white">SwiftSanction Admin</h1>
           <p className="text-slate-400">Restricted Access Portal</p>
         </div>
 
@@ -64,24 +64,24 @@ export default function AdminAuthPage() {
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="username">Admin ID</Label>
-                <Input 
-                  id="username" 
-                  type="text" 
-                  placeholder="admin" 
+                <Input
+                  id="username"
+                  type="text"
+                  placeholder="admin"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  required 
+                  required
                   className="bg-slate-900 border-slate-700 text-white"
                 />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="password">Password</Label>
-                <Input 
-                  id="password" 
-                  type="password" 
+                <Input
+                  id="password"
+                  type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  required 
+                  required
                   className="bg-slate-900 border-slate-700 text-white"
                 />
               </div>
@@ -93,7 +93,7 @@ export default function AdminAuthPage() {
             </CardFooter>
           </form>
         </Card>
-        
+
         <div className="text-center text-xs text-slate-500">
           Unauthorized access is strictly prohibited and monitored.
         </div>

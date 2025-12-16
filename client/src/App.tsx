@@ -29,7 +29,7 @@ function PrivateRoute({ component: Component, adminOnly = false }: { component: 
 
   if (!user) return null;
   if (adminOnly && !user.isAdmin) return null;
-  
+
   return <Component />;
 }
 

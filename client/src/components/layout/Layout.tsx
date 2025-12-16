@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { useLoan } from "@/context/LoanContext";
-import { 
-  LayoutDashboard, 
-  FileText, 
-  Settings, 
-  LogOut, 
-  Menu, 
+import {
+  LayoutDashboard,
+  FileText,
+  Settings,
+  LogOut,
+  Menu,
   X,
   CreditCard,
   User,
@@ -30,7 +30,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { label: "Profile", icon: User, href: "/profile" },
     { label: "Settings", icon: Settings, href: "/settings" },
   ];
-  
+
   // Only show Admin Database if user is admin
   if (user?.isAdmin) {
     navItems.splice(4, 0, { label: "Admin Database", icon: Database, href: "/database" });
@@ -41,7 +41,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <div className="p-6 flex items-center gap-3">
         <img src={logo} alt="Logo" className="h-10 w-10 rounded-lg bg-white p-1" />
         <div>
-          <h1 className="text-xl font-bold tracking-tight font-heading">FinAgent</h1>
+          <h1 className="text-xl font-bold tracking-tight font-heading">SwiftSanction</h1>
           <p className="text-xs text-slate-400">AI Lending Assistant</p>
         </div>
       </div>
@@ -50,11 +50,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {navItems.map((item) => (
           <Link key={item.href} href={item.href}>
             <div
-              className={`flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer transition-all duration-200 ${
-                location === item.href
+              className={`flex items-center gap-3 px-4 py-3 rounded-lg cursor-pointer transition-all duration-200 ${location === item.href
                   ? "bg-accent text-white shadow-lg shadow-accent/20"
                   : "text-slate-400 hover:bg-slate-800 hover:text-white"
-              }`}
+                }`}
             >
               <item.icon className="h-5 w-5" />
               <span className="font-medium">{item.label}</span>
@@ -74,8 +73,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <p className="text-xs text-slate-400 truncate">{user?.email}</p>
           </div>
         </div>
-        <Button 
-          variant="ghost" 
+        <Button
+          variant="ghost"
           className="w-full justify-start text-red-400 hover:text-red-300 hover:bg-red-900/20"
           onClick={logout}
         >
@@ -98,7 +97,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <header className="h-16 md:hidden flex items-center justify-between px-4 border-b bg-background">
           <div className="flex items-center gap-2">
             <img src={logo} alt="Logo" className="h-8 w-8 rounded bg-slate-900 p-1" />
-            <span className="font-bold font-heading">FinAgent</span>
+            <span className="font-bold font-heading">SwiftSanction</span>
           </div>
           <Sheet open={isMobileOpen} onOpenChange={setIsMobileOpen}>
             <SheetTrigger asChild>

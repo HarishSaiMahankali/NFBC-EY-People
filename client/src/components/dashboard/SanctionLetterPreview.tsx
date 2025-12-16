@@ -16,7 +16,7 @@ export function SanctionLetterPreview({ customerName, amount, id, date }: Sancti
     <Dialog>
       <DialogTrigger asChild>
         <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white">
-           View Sanction Letter
+          View Sanction Letter
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-3xl h-[80vh] flex flex-col p-0 gap-0 bg-white text-slate-900">
@@ -31,7 +31,7 @@ export function SanctionLetterPreview({ customerName, amount, id, date }: Sancti
             </Button>
           </div>
         </div>
-        
+
         <ScrollArea className="flex-1 p-8 bg-slate-50">
           <div className="max-w-2xl mx-auto bg-white p-8 shadow-lg min-h-[800px] text-sm leading-relaxed">
             {/* Letter Header */}
@@ -39,7 +39,7 @@ export function SanctionLetterPreview({ customerName, amount, id, date }: Sancti
               <div className="flex items-center gap-3">
                 <img src={logo} alt="Logo" className="h-12 w-12" />
                 <div>
-                  <h1 className="text-xl font-bold font-heading text-slate-900">FinAgent NBFC Ltd.</h1>
+                  <h1 className="text-xl font-bold font-heading text-slate-900">SwiftSanction NBFC Ltd.</h1>
                   <p className="text-slate-500 text-xs">Regd. Office: 123 Finance Plaza, Mumbai</p>
                 </div>
               </div>
@@ -62,8 +62,8 @@ export function SanctionLetterPreview({ customerName, amount, id, date }: Sancti
               <p>Dear {customerName},</p>
 
               <p>
-                We are pleased to inform you that based on your application and credit evaluation, 
-                FinAgent NBFC Ltd. has approved a Personal Loan facility as per the terms mentioned below:
+                We are pleased to inform you that based on your application and credit evaluation,
+                SwiftSanction NBFC Ltd. has approved a Personal Loan facility as per the terms mentioned below:
               </p>
 
               <table className="w-full border-collapse border border-slate-200 mt-4 mb-4">
@@ -107,16 +107,16 @@ export function SanctionLetterPreview({ customerName, amount, id, date }: Sancti
               <div className="mt-12 flex justify-between items-end">
                 <div>
                   <div className="h-12 w-32 mb-2">
-                     <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Signature_sample.svg/1200px-Signature_sample.svg.png" alt="Signature" className="h-full object-contain opacity-50" />
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Signature_sample.svg/1200px-Signature_sample.svg.png" alt="Signature" className="h-full object-contain opacity-50" />
                   </div>
                   <p className="font-bold">Authorized Signatory</p>
-                  <p className="text-xs text-slate-500">For FinAgent NBFC Ltd.</p>
+                  <p className="text-xs text-slate-500">For SwiftSanction NBFC Ltd.</p>
                 </div>
               </div>
             </div>
-            
+
             <div className="mt-12 pt-6 border-t text-center text-xs text-slate-400">
-               This is a computer-generated document and does not require a physical signature.
+              This is a computer-generated document and does not require a physical signature.
             </div>
           </div>
         </ScrollArea>
